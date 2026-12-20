@@ -1,1 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3d5e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="日々のお守り" />
+  <title>日々のお守り</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23dcd6f7'/%3E%3Cstop offset='52%25' stop-color='%23f7dbe4'/%3E%3Cstop offset='100%25' stop-color='%23ffe9cf'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='46%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%23fffdf5'/%3E%3Cstop offset='55%25' stop-color='%23ffe4b8' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23ffe4b8' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23sky)'/%3E%3Ccircle cx='90' cy='84' r='64' fill='url(%23sun)'/%3E%3Cg stroke='%23fff7dc' stroke-width='4' stroke-linecap='round' opacity='0.85'%3E%3Cline x1='90' y1='20' x2='90' y2='36'/%3E%3Cline x1='42' y1='38' x2='54' y2='50'/%3E%3Cline x1='138' y1='38' x2='126' y2='50'/%3E%3Cline x1='24' y1='84' x2='40' y2='84'/%3E%3Cline x1='140' y1='84' x2='156' y2='84'/%3E%3C/g%3E%3Cpath d='M90 132 C90 132 54 108 54 83 C54 70 64 61 76 61 C83 61 88 65 90 70 C92 65 97 61 104 61 C116 61 126 70 126 83 C126 108 90 132 90 132 Z' fill='%23ffffff' fill-opacity='0.92' stroke='%23d48a73' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23dcd6f7'/%3E%3Cstop offset='52%25' stop-color='%23f7dbe4'/%3E%3Cstop offset='100%25' stop-color='%23ffe9cf'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='46%25' r='44%25'%3E%3Cstop offset='0%25' stop-color='%23fffdf5'/%3E%3Cstop offset='55%25' stop-color='%23ffe4b8' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23ffe4b8' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23sky)'/%3E%3Ccircle cx='90' cy='84' r='64' fill='url(%23sun)'/%3E%3Cg stroke='%23fff7dc' stroke-width='4' stroke-linecap='round' opacity='0.85'%3E%3Cline x1='90' y1='20' x2='90' y2='36'/%3E%3Cline x1='42' y1='38' x2='54' y2='50'/%3E%3Cline x1='138' y1='38' x2='126' y2='50'/%3E%3Cline x1='24' y1='84' x2='40' y2='84'/%3E%3Cline x1='140' y1='84' x2='156' y2='84'/%3E%3C/g%3E%3Cpath d='M90 132 C90 132 54 108 54 83 C54 70 64 61 76 61 C83 61 88 65 90 70 C92 65 97 61 104 61 C116 61 126 70 126 83 C126 108 90 132 90 132 Z' fill='%23ffffff' fill-opacity='0.92' stroke='%23d48a73' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(
+        180deg,
+        #dcd6f7 0%,
+        #f3d5e5 32%,
+        #ffe4cf 68%,
+        #fff5e4 100%
+      );
+      --card-bg: rgba(255, 252, 248, 0.84);
+      --text-main: #4a3a36;
+      --text-sub: #826d66;
+      --accent: #d48a73;
+      --accent-soft: #fae8df;
+      --border: #f0dfd5;
+      --shadow: 0 14px 36px rgba(138, 92, 78, 0.1);
+      --danger: #c96f6b;
+      --ray-color: rgba(255, 232, 198, 0.82);
+      --horizon-glow: rgba(255, 214, 176, 0.65);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 56px;
+      transition: background 1.1s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body.mood-tired {
+      --bg-gradient: linear-gradient(180deg, #e0d8f0 0%, #f5d8dc 45%, #fce8dc 100%);
+      --accent: #b87c76;
+      --accent-soft: #f7e6e4;
+      --ray-color: rgba(255, 224, 214, 0.78);
+      --horizon-glow: rgba(255, 210, 196, 0.6);
+    }
+    body.mood-hurry {
+      --bg-gradient: linear-gradient(180deg, #cfe3f5 0%, #e1f0f5 48%, #fef3e2 100%);
+      --accent: #5f8c9c;
+      --accent-soft: #e0eff2;
+      --ray-color: rgba(255, 245, 220, 0.82);
+      --horizon-glow: rgba(255, 234, 194, 0.62);
+    }
+    body.mood-cloudy {
+      --bg-gradient: linear-gradient(180deg, #d7d4ee 0%, #ebd9eb 48%, #fbe9df 100%);
+      --accent: #8c78a6;
+      --accent-soft: #efe6f5;
+      --ray-color: rgba(255, 236, 224, 0.76);
+      --horizon-glow: rgba(247, 216, 216, 0.58);
+    }
+    body.mood-bright {
+      --bg-gradient: linear-gradient(180deg, #f9e6c9 0%, #fff0c7 48%, #fffbe8 100%);
+      --accent: #d49035;
+      --accent-soft: #fcf0d2;
+      --ray-color: rgba(255, 248, 200, 0.92);
+      --horizon-glow: rgba(255, 224, 150, 0.72);
+    }
+    body.mood-down {
+      --bg-gradient: linear-gradient(180deg, #cddbf0 0%, #e0e8f5 50%, #f5e6e8 100%);
+      --accent: #6c80a3;
+      --accent-soft: #e3eaf5;
+      --ray-color: rgba(255, 238, 228, 0.74);
+      --horizon-glow: rgba(255, 220, 210, 0.55);
+    }
+    body.mood-push {
+      --bg-gradient: linear-gradient(180deg, #f8d8d8 0%, #ffe6cf 50%, #fff7db 100%);
+      --accent: #c96f55;
+      --accent-soft: #fce6de;
+      --ray-color: rgba(255, 244, 196, 0.9);
+      --horizon-glow: rgba(255, 205, 165, 0.68);
+    }
+
+    .sunrise-glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140vw;
+      height: 70vh;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(255, 250, 232, 0.95) 0%, var(--horizon-glow) 28%, rgba(255, 255, 255, 0) 68%),
+        conic-gradient(
+          from 148deg at 50% 6%,
+          transparent 0deg,
+          var(--ray-color) 10deg,
+          transparent 22deg,
+          var(--ray-color) 34deg,
+          transparent 48deg,
+          var(--ray-color) 62deg,
+          transparent 76deg,
+          var(--ray-color) 88deg,
+          transparent 100deg
+        );
+      filter: blur(18px);
+      animation: dawnBreath 11s ease-in-out infinite;
+    }
+
+    @keyframes dawnBreath {
+      0%, 100% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.06);
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-top: 8px;
+    }
+
+    header h1 {
+      font-size: 1.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95);
+    }
+
+    header p {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255, 248, 224, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      position: relative;
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.78rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin: 0 auto 18px;
+      letter-spacing: 0.06em;
+    }
+
+    .message-text {
+      position: relative;
+      font-size: 1.2rem;
+      line-height: 1.88;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      min-height: 4.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .message-text.fade {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mood-btn {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.92rem;
+      padding: 13px 10px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(120, 88, 72, 0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    .mood-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .mood-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(68, 52, 48, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fffdf9;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .backup-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: #faf4ef;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: center;
+    }
+
+    .backup-note {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      width: 100%;
+      line-height: 1.45;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #f5ebe5;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      background: #fdf0ef;
+      color: var(--danger);
+      border: 1px solid #f0c7c5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .list-item-text {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .list-item-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      padding: 20px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(74, 58, 54, 0.92);
+      color: #fff;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 0.82rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="sunrise-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <h1>日々のお守り</h1>
+      <p>そっと寄り添う、あなただけの言葉</p>
+    </header>
+
+    <main class="card">
+      <div class="badge" id="moodBadge">今日のことば</div>
+      <div class="message-text" id="messageText">
+        下のボタンから今の気分を選ぶとお守り言葉がとどきます
+      </div>
+    </main>
+
+    <section class="mood-grid" id="moodGrid">
+      <button class="mood-btn" data-mood="tired">疲れた日</button>
+      <button class="mood-btn" data-mood="hurry">焦る日</button>
+      <button class="mood-btn" data-mood="cloudy">モヤモヤする日</button>
+      <button class="mood-btn" data-mood="bright">前向きな日</button>
+      <button class="mood-btn" data-mood="down">落ち込んだ日</button>
+      <button class="mood-btn" data-mood="push">背中を押してもらいたい日</button>
+    </section>
+
+    <div class="toolbar">
+      <button class="tool-btn" id="openAddBtn">＋ 言葉を足す</button>
+      <button class="tool-btn" id="openManageBtn">✎ 言葉を編集・管理</button>
+      <button class="tool-btn" id="openFavBtn">♡ お気に入り一覧 (<span id="favCount">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- 追加・編集モーダル -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="formModalTitle">新しい言葉を足す</h2>
+        <button class="close-btn" data-close="formModal">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editItemId" />
+        <div>
+          <label for="moodSelect">気分のカテゴリー</label>
+          <select id="moodSelect">
+            <option value="tired">疲れた日</option>
+            <option value="hurry">焦る日</option>
+            <option value="cloudy">モヤモヤする日</option>
+            <option value="bright">前向きな日</option>
+            <option value="down">落ち込んだ日</option>
+            <option value="push">背中を押してもらいたい日</option>
+          </select>
+        </div>
+        <div>
+          <label for="quoteInput">お守り言葉</label>
+          <textarea id="quoteInput" placeholder="ここに言葉を書き込んでください..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close="formModal">キャンセル</button>
+        <button class="btn-primary" id="saveQuoteBtn">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理一覧モーダル -->
+  <div class="modal-backdrop" id="manageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>言葉を編集・管理</h2>
+        <button class="close-btn" data-close="manageModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="backup-bar">
+          <button class="btn-secondary" id="exportJsonBtn">⬇ JSON書き出し</button>
+          <button class="btn-secondary" id="importJsonBtn">⬆ JSON読み込み</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display: none;" />
+          <div class="backup-note">追加・編集した言葉とお気に入りをJSONファイルで保存・復元できます。</div>
+        </div>
+        <div>
+          <label for="filterMoodSelect">表示する気分で絞り込む</label>
+          <select id="filterMoodSelect">
+            <option value="all">すべて表示</option>
+            <option value="tired">疲れた日</option>
+            <option value="hurry">焦る日</option>
+            <option value="cloudy">モヤモヤする日</option>
+            <option value="bright">前向きな日</option>
+            <option value="down">落ち込んだ日</option>
+            <option value="push">背中を押してもらいたい日</option>
+          </select>
+        </div>
+        <div id="manageList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" id="resetBtn">初期データに戻す</button>
+        <button class="btn-secondary" data-close="manageModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- お気に入り一覧モーダル -->
+  <div class="modal-backdrop" id="favModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>お気に入りのお守り言葉</h2>
+        <button class="close-btn" data-close="favModal">×</button>
+      </div>
+      <div class="modal-body" id="favList"></div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button class="btn-secondary" data-close="favModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const EMPTY_PROMPT_HTML = "下のボタンから今の気分を選ぶとお守り言葉がとどきます";
+
+    const MOOD_LABELS = {
+      tired: "疲れた日",
+      hurry: "焦る日",
+      cloudy: "モヤモヤする日",
+      bright: "前向きな日",
+      down: "落ち込んだ日",
+      push: "背中を押してもらいたい日"
+    };
+
+    const INITIAL_QUOTES = [
+      // 1. 疲れた日 (6)
+      { id: "t1", mood: "tired", text: "頑張りすぎた日の「何もしない」は、明日につながる大事な予定やで。" },
+      { id: "t2", mood: "tired", text: "今日の100点満点は、朝起きてここまで過ごせただけでクリアやからね。" },
+      { id: "t3", mood: "tired", text: "立ち止まるのも、立派な前進の準備です。" },
+      { id: "t4", mood: "tired", text: "まずは「ふぅ〜っ」と深く息を吐いて、肩の荷物をいったん床に置きましょ。" },
+      { id: "t5", mood: "tired", text: "できなかったことより、今日できた小さなことを1つだけ思い出して。" },
+      { id: "t6", mood: "tired", text: "あったかい飲み物を一口飲んだら、今日はもう自分を甘やかしていい時間開始！" },
+      // 2. 焦る日 (7)
+      { id: "h1", mood: "hurry", text: "急がば回れ、じゃなくて「急ぐときほど、まずは深呼吸」ね。" },
+      { id: "h2", mood: "hurry", text: "全部いっぺんに解決しなくて大丈夫。今できる「小さな1つ」に心を込めるだけでいいよ。" },
+      { id: "h3", mood: "hurry", text: "自分のペースは、誰かと比べるためのものじゃないからね。" },
+      { id: "h4", mood: "hurry", text: "5分くらい遅れても、世界の終わりにはならないから安心して。" },
+      { id: "h5", mood: "hurry", text: "頭の中で会議が開かれすぎているときは、いったん「全員解散！」って叫んでよし。" },
+      { id: "h6", mood: "hurry", text: "左脳さんが頑張っているから、今こそ右脳さんの出番です！" },
+      { id: "h7", mood: "hurry", text: "慌ててる姿も、たぶんちょっと愛おしい。まずは深呼吸して。" },
+      // 3. モヤモヤする日 (10)
+      { id: "c1", mood: "cloudy", text: "相手の機嫌は、相手の天気。自分の傘は自分で選んでいいよ。" },
+      { id: "c2", mood: "cloudy", text: "無理に答え出さなくていい。「今はわからん」っていう答えもあるからね。" },
+      { id: "c3", mood: "cloudy", text: "そのモヤモヤは、自分が大事にしたいことに気づくためのサインです。" },
+      { id: "c4", mood: "cloudy", text: "100%わかってもらえなくて当たり前。まずは自分が自分の味方でいよう。" },
+      { id: "c5", mood: "cloudy", text: "人間だもの。ズレて当たり前！" },
+      { id: "c6", mood: "cloudy", text: "頭がグルグルした日は、いったんそのテーマを明日の自分に預けてみよ。" },
+      { id: "c7", mood: "cloudy", text: "とりあえず、寝てからにしよ！" },
+      { id: "c8", mood: "cloudy", text: "心の中に風が吹いてる時は、静かに通り過ぎるのを待つ。また視界は晴れてくるよ。" },
+      { id: "c9", mood: "cloudy", text: "しゃーない時はしゃなーない。それでいい。" },
+      { id: "c10", mood: "cloudy", text: "心のコスパが悪い執着は、自分のための手放そう。" },
+      // 4. 前向きな日 (6)
+      { id: "b1", mood: "bright", text: "今日の小さな「いいね」を、心のポケットにしまっとこ。" },
+      { id: "b2", mood: "bright", text: "今のワクワクは、未来の自分からの「それでいいよ」の合図。" },
+      { id: "b3", mood: "bright", text: "うまいこといった理由をちょっとだけ覚えてたら、それが明日のお守りになるよ。" },
+      { id: "b4", mood: "bright", text: "小さな一歩でも、踏み出した時点で昨日とは違う景色が見えている。" },
+      { id: "b5", mood: "bright", text: "今日の自分の笑顔を、誰よりもまず自分が喜んであげて。" },
+      { id: "b6", mood: "bright", text: "面白そうなほうへ、ちょっとだけ舵を切ってみよ。" },
+      // 5. 落ち込んだ日 (12)
+      { id: "d1", mood: "down", text: "涙が出る日も、心がちゃんと動いてる証拠。無理に笑わなくてもでいいからね。" },
+      { id: "d2", mood: "down", text: "今日がどんな日だったとしても、あなたの価値は1ミリも減ってない。" },
+      { id: "d3", mood: "down", text: "「うまいこといかなかった」は、あなたが「やってみよう」って新しくチャレンジした証拠です。" },
+      { id: "d4", mood: "down", text: "どん底にいるように感じる日は、あとは少しずつ上がっていくだけの日。" },
+      { id: "d5", mood: "down", text: "自分のこと好きになれない日も、まずは「そんな自分もいていいよ」って受け止めてあげて。" },
+      { id: "d6", mood: "down", text: "今日は心のシャッターを早めに閉めて、優しい時間だけ招き入れよう。" },
+      { id: "d7", mood: "down", text: "泥に咲く蓮の花は、泥が栄養で保湿剤。どっちも大切。" },
+      { id: "d8", mood: "down", text: "闇も光もどちらも合って自然なんです。どちらか一方だけなど存在しません。" },
+      { id: "d9", mood: "down", text: "生きているだけで完璧です。" },
+      { id: "d10", mood: "down", text: "大丈夫！大丈夫！！光は消えてないよ。" },
+      { id: "d11", mood: "down", text: "あなたは初めから尊い存在です。" },
+      { id: "d12", mood: "down", text: "何かを成したから偉いとか、成さなかったからダメとかそんなこと誰の基準で決めたの？" },
+      // 6. 背中を押してもらいたい日 (7)
+      { id: "p1", mood: "push", text: "迷ってるってことは、ちゃんと「やってみたい」って心が反応してる証拠。" },
+      { id: "p2", mood: "push", text: "最初の一歩は、アリの歩幅でいこ！" },
+      { id: "p3", mood: "push", text: "今は「やってみよ！」の勢いを味方につけて。" },
+      { id: "p4", mood: "push", text: "ちょっとだけ胸を張って、前へ進んでみよ。" },
+      { id: "p5", mood: "push", text: "やってみてわかる景色が、きっとそこにある。応援してるよ！" },
+      { id: "p6", mood: "push", text: "今の自分を信頼していいよ。" },
+      { id: "p7", mood: "push", text: "踏み出したいと思った一歩を楽しもう！" }
+    ];
+
+    const STORAGE_KEY_QUOTES = "omamori_quotes_v5";
+    const STORAGE_KEY_FAVS = "omamori_favs_v5";
+
+    let quotes = loadQuotes();
+    let favorites = loadFavs();
+    let currentMood = null;
+    let currentQuote = null;
+
+    function loadQuotes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_QUOTES);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_QUOTES.map(q => ({ ...q }));
+    }
+
+    function saveQuotes() {
+      localStorage.setItem(STORAGE_KEY_QUOTES, JSON.stringify(quotes));
+    }
+
+    function loadFavs() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FAVS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveFavs() {
+      localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify(favorites));
+      document.getElementById("favCount").textContent = favorites.length;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function pickQuote(mood) {
+      currentMood = mood;
+      document.body.className = "mood-" + mood;
+      document.querySelectorAll(".mood-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mood === mood);
+      });
+
+      const pool = quotes.filter(q => q.mood === mood);
+      const badgeEl = document.getElementById("moodBadge");
+      const textEl = document.getElementById("messageText");
+
+      badgeEl.textContent = MOOD_LABELS[mood];
+
+      if (pool.length === 0) {
+        currentQuote = null;
+        textEl.textContent = "この気分の言葉がまだありません。「＋ 言葉を足す」から追加できます。";
+        return;
+      }
+
+      let candidates = pool;
+      if (currentQuote && pool.length > 1) {
+        candidates = pool.filter(q => q.id !== currentQuote.id);
+      }
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
+      currentQuote = next;
+
+      textEl.classList.add("fade");
+      setTimeout(() => {
+        textEl.textContent = next.text;
+        textEl.classList.remove("fade");
+      }, 220);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".mood-btn").forEach(btn => {
+      btn.addEventListener("click", () => pickQuote(btn.dataset.mood));
+    });
+
+    function openAddForm() {
+      document.getElementById("formModalTitle").textContent = "新しい言葉を足す";
+      document.getElementById("editItemId").value = "";
+      document.getElementById("moodSelect").value = currentMood || "tired";
+      document.getElementById("quoteInput").value = "";
+      openModal("formModal");
+    }
+
+    function openEditForm(item) {
+      document.getElementById("formModalTitle").textContent = "言葉を編集する";
+      document.getElementById("editItemId").value = item.id;
+      document.getElementById("moodSelect").value = item.mood;
+      document.getElementById("quoteInput").value = item.text;
+      openModal("formModal");
+    }
+
+    document.getElementById("openAddBtn").addEventListener("click", openAddForm);
+
+    document.getElementById("saveQuoteBtn").addEventListener("click", () => {
+      const id = document.getElementById("editItemId").value;
+      const mood = document.getElementById("moodSelect").value;
+      const text = document.getElementById("quoteInput").value.trim();
+
+      if (!text) {
+        showToast("言葉を入力してください");
+        return;
+      }
+
+      if (id) {
+        const target = quotes.find(q => q.id === id);
+        if (target) {
+          target.mood = mood;
+          target.text = text;
+          if (currentQuote && currentQuote.id === id) {
+            currentQuote = target;
+            currentMood = mood;
+            document.body.className = "mood-" + mood;
+            document.getElementById("moodBadge").textContent = MOOD_LABELS[mood];
+            document.getElementById("messageText").textContent = text;
+            document.querySelectorAll(".mood-btn").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.mood === mood);
+            });
+          }
+          showToast("言葉を更新しました");
+        }
+      } else {
+        const newItem = {
+          id: "u_" + Date.now(),
+          mood,
+          text
+        };
+        quotes.push(newItem);
+        currentQuote = newItem;
+        currentMood = mood;
+        document.body.className = "mood-" + mood;
+        document.getElementById("moodBadge").textContent = MOOD_LABELS[mood];
+        document.getElementById("messageText").textContent = text;
+        document.querySelectorAll(".mood-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.mood === mood);
+        });
+        showToast("新しい言葉を追加しました");
+      }
+
+      saveQuotes();
+      renderManageList();
+      closeModal("formModal");
+    });
+
+    // JSONバックアップ：書き出し
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        app: "omamori",
+        version: 5,
+        exportedAt: new Date().toISOString(),
+        quotes,
+        favorites
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      a.href = url;
+      a.download = `omamori-backup-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("JSONファイルを書き出しました");
+    });
+
+    // JSONバックアップ：読み込み
+    const importJsonInput = document.getElementById("importJsonInput");
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      importJsonInput.value = "";
+      importJsonInput.click();
+    });
+
+    importJsonInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      try {
+        const rawText = await file.text();
+        const parsed = JSON.parse(rawText);
+        const rawQuotes = Array.isArray(parsed) ? parsed : parsed.quotes;
+
+        if (!Array.isArray(rawQuotes) || rawQuotes.length === 0) {
+          showToast("有効な言葉データが見つかりませんでした");
+          return;
+        }
+
+        const validMoods = new Set(Object.keys(MOOD_LABELS));
+        const normalizedQuotes = rawQuotes
+          .filter(q => q && typeof q.text === "string" && q.text.trim().length > 0)
+          .map((q, idx) => ({
+            id: typeof q.id === "string" && q.id.trim() ? q.id : `imp_${Date.now()}_${idx}`,
+            mood: validMoods.has(q.mood) ? q.mood : "tired",
+            text: q.text.trim()
+          }));
+
+        if (normalizedQuotes.length === 0) {
+          showToast("読み込める言葉がありませんでした");
+          return;
+        }
+
+        if (!confirm(`現在の言葉とお気に入りを上書きして、${normalizedQuotes.length}件を読み込みますか？`)) {
+          return;
+        }
+
+        const validIds = new Set(normalizedQuotes.map(q => q.id));
+        const rawFavs = Array.isArray(parsed.favorites) ? parsed.favorites : [];
+        favorites = rawFavs.filter(id => validIds.has(id));
+        quotes = normalizedQuotes;
+
+        saveQuotes();
+        saveFavs();
+
+        currentQuote = null;
+        currentMood = null;
+        document.body.className = "";
+        document.getElementById("moodBadge").textContent = "今日のことば";
+        document.getElementById("messageText").textContent = EMPTY_PROMPT_HTML;
+        document.querySelectorAll(".mood-btn").forEach(btn => btn.classList.remove("active"));
+
+        renderManageList();
+        showToast(`${quotes.length}件のデータを読み込みました`);
+      } catch (err) {
+        showToast("JSONファイルの読み込みに失敗しました");
+      }
+    });
+
+    function renderManageList() {
+      const filter = document.getElementById("filterMoodSelect").value;
+      const listEl = document.getElementById("manageList");
+      listEl.innerHTML = "";
+
+      const items = filter === "all" ? quotes : quotes.filter(q => q.mood === filter);
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">該当する言葉はありません</div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "list-item";
+
+        const meta = document.createElement("div");
+        meta.className = "list-item-meta";
+        meta.textContent = MOOD_LABELS[item.mood];
+
+        const text = document.createElement("div");
+        text.className = "list-item-text";
+        text.textContent = item.text;
+
+        const actions = document.createElement("div");
+        actions.className = "list-item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "icon-btn";
+        editBtn.textContent = "✎ 編集";
+        editBtn.addEventListener("click", () => openEditForm(item));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "削除";
+        delBtn.addEventListener("click", () => {
+          if (!confirm("この言葉を削除しますか？")) return;
+          quotes = quotes.filter(q => q.id !== item.id);
+          favorites = favorites.filter(fid => fid !== item.id);
+          saveQuotes();
+          saveFavs();
+          if (currentQuote && currentQuote.id === item.id) {
+            currentQuote = null;
+            document.getElementById("moodBadge").textContent = "今日のことば";
+            document.getElementById("messageText").textContent = EMPTY_PROMPT_HTML;
+          }
+          renderManageList();
+          showToast("削除しました");
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(meta);
+        card.appendChild(text);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("openManageBtn").addEventListener("click", () => {
+      renderManageList();
+      openModal("manageModal");
+    });
+
+    document.getElementById("filterMoodSelect").addEventListener("change", renderManageList);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("追加・編集した内容をすべて消して、最初の48個に戻しますか？")) return;
+      quotes = INITIAL_QUOTES.map(q => ({ ...q }));
+      favorites = [];
+      saveQuotes();
+      saveFavs();
+      currentQuote = null;
+      currentMood = null;
+      document.body.className = "";
+      document.getElementById("moodBadge").textContent = "今日のことば";
+      document.getElementById("messageText").textContent = EMPTY_PROMPT_HTML;
+      document.querySelectorAll(".mood-btn").forEach(btn => btn.classList.remove("active"));
+      renderManageList();
+      showToast("初期データに戻しました");
+    });
+
+    document.getElementById("openFavBtn").addEventListener("click", () => {
+      const listEl = document.getElementById("favList");
+      listEl.innerHTML = "";
+      const favItems = quotes.filter(q => favorites.includes(q.id));
+
+      if (favItems.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">まだお気に入りに保存された言葉はありません。</div>';
+      } else {
+        favItems.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "list-item";
+
+          const meta = document.createElement("div");
+          meta.className = "list-item-meta";
+          meta.textContent = MOOD_LABELS[item.mood];
+
+          const text = document.createElement("div");
+          text.className = "list-item-text";
+          text.textContent = item.text;
+
+          const actions = document.createElement("div");
+          actions.className = "list-item-actions";
+
+          const removeBtn = document.createElement("button");
+          removeBtn.className = "btn-danger";
+          removeBtn.textContent = "解除";
+          removeBtn.addEventListener("click", () => {
+            favorites = favorites.filter(id => id !== item.id);
+            saveFavs();
+            removeBtn.closest(".list-item").remove();
+            if (favorites.length === 0) {
+              listEl.innerHTML = '<div class="empty-msg">まだお気に入りに保存された言葉はありません。</div>';
+            }
+          });
+
+          actions.appendChild(removeBtn);
+          card.appendChild(meta);
+          card.appendChild(text);
+          card.appendChild(actions);
+          listEl.appendChild(card);
+        });
+      }
+      openModal("favModal");
+    });
+
+    saveFavs();
+  </script>
+</body>
+</html>
